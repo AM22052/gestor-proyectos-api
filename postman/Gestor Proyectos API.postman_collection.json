@@ -47,6 +47,126 @@
       "response": []
     },
     {
+      "name": "Crear Tarea",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"proyectoId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \r\n \"nombre\": \"Diseñar base de datos\", \r\n \"descripcion\": \"Modelo ER\", \r\n \"proyectoId\": 10 \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/tareas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "tareas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear Empleado",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"proyectoId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \r\n \"nombre\": \"Ana López\",\r\n \"email\": \"ana@ues.edu.sv\",\r\n \"cargo\": \"Desarrolladora\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/empleados",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "empleados"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "registrar horas",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"proyectoId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \r\n \"tareaId\": 1, \r\n \"empleadoId\": 1, \r\n \"horasTrabajadas\": 2, \r\n \"fecha\": \"2026-11-28\" \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/registros-horas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "registros-horas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
       "name": "Error 400: nombre vacío",
       "request": {
         "method": "POST",
@@ -100,6 +220,68 @@
             "api",
             "proyectos",
             "999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Horas totales",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/tareas/1/horas-totales",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "tareas",
+            "1",
+            "horas-totales"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Horas totales proyecto",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/proyectos/10/horas-totales",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "proyectos",
+            "10",
+            "horas-totales"
           ]
         }
       },
@@ -209,7 +391,7 @@
           }
         },
         "url": {
-          "raw": "http://localhost:8080/api/proyectos/{{proyectoId}}",
+          "raw": "http://localhost:8080/api/proyectos/11",
           "protocol": "http",
           "host": [
             "localhost"
@@ -218,7 +400,7 @@
           "path": [
             "api",
             "proyectos",
-            "{{proyectoId}}"
+            "11"
           ]
         }
       },
