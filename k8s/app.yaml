@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gestor-proyectos-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gestor-proyectos-api
+  template:
+    metadata:
+      labels:
+        app: gestor-proyectos-api
+    spec:
+      containers:
+        - name: gestor-proyectos-api
+          image: gestor-proyectos-api:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:mysql://mysql:3306/gestor_proyectos
+            - name: SPRING_DATASOURCE_USERNAME
+              value: root
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: password
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gestor-proyectos-api
+spec:
+  selector:
+    app: gestor-proyectos-api
+  ports:
+    - port: 8080
+      targetPort: 8080
