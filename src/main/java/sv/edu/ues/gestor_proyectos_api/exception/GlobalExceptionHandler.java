@@ -1,5 +1,6 @@
 package sv.edu.ues.gestor_proyectos_api.exception;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -25,6 +26,11 @@ public class GlobalExceptionHandler {
                 .map(e -> e.getField() + ": " + e.getDefaultMessage())
                 .collect(Collectors.joining(", "));
         return construir(HttpStatus.BAD_REQUEST, errores);
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<Map<String, Object>> manejarIntegridad(DataIntegrityViolationException ex) {
+        return construir(HttpStatus.CONFLICT, "No se puede completar la operación: el registro tiene datos relacionados");
     }
 
     private ResponseEntity<Map<String, Object>> construir(HttpStatus estado, String mensaje) {
